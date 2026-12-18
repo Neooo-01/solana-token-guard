@@ -16,6 +16,7 @@ A free Solana token safety checker, automated trending-token discovery, and a no
 - Rebuilt: hand-written transaction builder in `docs/assets/js/core.js` (no CDN), scoring v2 with Token-2022 checks, Wallet Standard wallets, 15% fee on reclaimed rent, Pages artifact deploys (no scan commits), CSP on every page.
 - Tests: 35 unit, 26 Playwright (desktop + mobile, mock wallet signs a real transaction), 4 live, 2 LiteSVM (run in CI on Linux).
 - Docs: `README.md` (setup), `SCALING.md`, `REVENUE.md`.
+- Repos: canonical `The-Neo-Programmer/solana-token-guard` (Actions off); Actions + Pages on the mirror `Neooo-01/solana-token-guard`, live at https://neooo-01.github.io/solana-token-guard. `git push actions main` pushes to both.
 
 ## Plans and research for this project
 
@@ -41,5 +42,5 @@ Variables: `SITE_URL`, `FEE_WALLET_ADDRESS`, `FEE_BPS`, `PUBLIC_RPC_URL`, `SCAN_
 
 ## Next
 
-- Owner: two Helius keys (one domain-locked), fee wallet public address, then `./setup.sh`. Submit the sitemap to Search Console.
+- Owner: two Helius keys (browser one locked to `neooo-01.github.io`), fee wallet public address, then `./setup.sh`. Submit the sitemap to Search Console.
 - Build order: **#5 of 105, Wave 1 (Dec-Jan)**. Details and the full sequence: `My-Projects/BUILD_ORDER.md`.

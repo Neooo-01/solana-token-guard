@@ -1,6 +1,10 @@
 # Token Guard
 
-A free Solana token checker, a page for every token it has scanned, and a wallet cleaner that returns the SOL locked in empty token accounts. It is a static site on GitHub Pages, rebuilt by GitHub Actions every 30 minutes. It has no server and no database, and it never holds anyone's keys.
+A free Solana token checker, a page for every token it has scanned, and a wallet cleaner that returns the SOL locked in empty token accounts. It is a static site on GitHub Pages, rebuilt by GitHub Actions every 30 minutes.
+
+- Live: https://neooo-01.github.io/solana-token-guard
+- Code (canonical): https://github.com/The-Neo-Programmer/solana-token-guard
+- Actions and Pages run on the mirror https://github.com/Neooo-01/solana-token-guard. Actions are switched off on the canonical repo. `git push actions main` pushes to both. It has no server and no database, and it never holds anyone's keys.
 
 - **Check**: paste a mint address. The browser reads the mint from the chain and the pools from DexScreener, then scores six things: supply, freeze, Token-2022 extensions, holders, liquidity and age. Every check is listed with its reason.
 - **Token pages**: `/token/<mint>/` for every token the scanner tracks, plus `/browse/`, a sitemap and JSON-LD. These are how people find the site from search.
@@ -24,20 +28,22 @@ GitHub Actions (every 30 min)            Browser
 
 ## Setup (once)
 
-You need: `gh` logged in to the account that will own the repo, a free [Helius](https://www.helius.dev) account, and a Solana wallet's **public** address for fees. No private key is needed anywhere in this project. If something asks for one, stop.
+You need: `gh` logged in to the account that runs the Actions (Neooo-01 here), a free [Helius](https://www.helius.dev) account, and a Solana wallet's **public** address for fees. No private key is needed anywhere in this project. If something asks for one, stop.
 
 1. **Two Helius API keys**
-   - **Browser key**: lock it to your site's domain in the Helius dashboard (allowed domains: `<user>.github.io`). It ends up in public JavaScript; the domain lock is what protects it. This becomes `PUBLIC_RPC_URL`, e.g. `https://mainnet.helius-rpc.com/?api-key=...`.
+   - **Browser key**: lock it to your site's domain in the Helius dashboard (allowed domains: `neooo-01.github.io`). It ends up in public JavaScript; the domain lock is what protects it. This becomes `PUBLIC_RPC_URL`, e.g. `https://mainnet.helius-rpc.com/?api-key=...`.
    - **Scanner key**: no domain lock. Keep it secret; it is only ever a GitHub secret. This becomes `SOLANA_RPC_URL`.
 
    The public Solana endpoint refuses browser requests (HTTP 403) and rate-limits holder lookups, which is why the keys are needed. Without `PUBLIC_RPC_URL` the checker still works through a public fallback RPC, but the wallet cleaner shows "switched off".
 2. **Run the setup script** from this folder:
    ```bash
-   FEE_WALLET_ADDRESS=<your public address> ./setup.sh
+   gh auth switch -u Neooo-01
+   REPO=Neooo-01/solana-token-guard FEE_WALLET_ADDRESS=<your public address> ./setup.sh
+   gh auth switch -u The-Neo-Programmer
    ```
    It creates the repo if it doesn't exist, pushes, sets the variables and the secret (it prompts for the keys, which never go on the command line), switches Pages to "GitHub Actions" and starts the first deploy.
-3. Open `https://<user>.github.io/solana-token-guard/dashboard.html`. Every item in the setup checklist should be green.
-4. Submit `https://<user>.github.io/solana-token-guard/sitemap.xml` in Google Search Console.
+3. Open `https://neooo-01.github.io/solana-token-guard/dashboard.html`. Every item in the setup checklist should be green.
+4. Submit `https://neooo-01.github.io/solana-token-guard/sitemap.xml` in Google Search Console.
 
 ### Settings
 

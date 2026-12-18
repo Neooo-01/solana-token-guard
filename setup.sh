@@ -5,7 +5,8 @@
 #
 #   FEE_WALLET_ADDRESS=<public address> ./setup.sh
 #
-# Optional: REPO_NAME (default solana-token-guard), FEE_BPS (default 1500).
+# Optional: REPO (owner/name of the repo that runs Actions and Pages; default
+# <active gh account>/solana-token-guard), FEE_BPS (default 1500).
 # The script asks for the two Helius URLs; they never go on the command line.
 # Only ever a PUBLIC address for the fee wallet. Never a private key.
 set -euo pipefail
@@ -16,8 +17,9 @@ FEE_BPS="${FEE_BPS:-1500}"
 command -v gh >/dev/null || { echo "Install the GitHub CLI: https://cli.github.com"; exit 1; }
 gh auth status >/dev/null 2>&1 || { echo "Run 'gh auth login' first."; exit 1; }
 
-OWNER=$(gh api user --jq .login)
-REPO="$OWNER/$REPO_NAME"
+REPO="${REPO:-$(gh api user --jq .login)/$REPO_NAME}"
+OWNER="${REPO%%/*}"
+REPO_NAME="${REPO#*/}"
 SITE_URL="https://$(echo "$OWNER" | tr '[:upper:]' '[:lower:]').github.io/$REPO_NAME"
 echo "Repo: $REPO"
 echo "Site: $SITE_URL"
@@ -34,7 +36,9 @@ echo "== Repo =="
 if ! gh repo view "$REPO" >/dev/null 2>&1; then
   gh repo create "$REPO" --public --source=. --remote=origin --description "Free Solana token checker and wallet rent reclaimer"
 fi
-git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$REPO.git"
+# Push through the remote that points at $REPO (the dual-push "actions" remote for a mirror)
+PUSH_REMOTE=$(git remote -v | awk -v r="github.com/$REPO.git" '$2 ~ r && $3=="(fetch)" {print $1; exit}')
+[ -n "$PUSH_REMOTE" ] || { git remote add origin "https://github.com/$REPO.git"; PUSH_REMOTE=origin; }
 
 echo "== Pages (source: GitHub Actions) =="
 gh api -X POST "repos/$REPO/pages" -f build_type=workflow >/dev/null 2>&1 \
@@ -53,7 +57,7 @@ read -rsp "Scanner RPC URL, private Helius key (Enter to skip): " SOLANA_RPC_URL
 [ -n "$SOLANA_RPC_URL" ] && printf '%s' "$SOLANA_RPC_URL" | gh secret set SOLANA_RPC_URL --repo "$REPO"
 
 echo "== Push and deploy =="
-git push -u origin main
+git push "$PUSH_REMOTE" main
 gh workflow run scan.yml --repo "$REPO" >/dev/null 2>&1 || true
 echo "Done. Watch it: gh run watch --repo $REPO"
 echo "Then open $SITE_URL/dashboard.html"
