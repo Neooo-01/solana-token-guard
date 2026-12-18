@@ -1,0 +1,27 @@
+name: Keep schedules alive
+
+# GitHub turns off scheduled workflows in a public repo after 60 days with no
+# commits. The site deploys without committing, so this re-enables the scan
+# (and itself) every week. It writes nothing to the repo.
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-enable scheduled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in scan.yml keepalive.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable"
+            echo "enabled $wf"
+          done

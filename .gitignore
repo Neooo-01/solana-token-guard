@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+_site/
+test-results/
+playwright-report/
+.cache/
+*.log
+_site-test/

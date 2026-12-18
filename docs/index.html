@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Is this Solana token safe? Free token checker and wallet cleaner | Token Guard</title>
+<meta name="description" content="Paste any Solana token address for a free safety check: mint and freeze authority, Token-2022 traps, holder spread, liquidity and age. Then get SOL back from your empty token accounts." />
+<meta name="theme-color" content="#0c0e14" />
+<!-- csp -->
+<link rel="canonical" href="https://your-username.github.io/solana-token-guard/" data-site-path="/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/app.css" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Token Guard" />
+<meta property="og:title" content="Is this Solana token safe? Check it free." />
+<meta property="og:description" content="Mint and freeze authority, Token-2022 traps, holder spread, liquidity and age, read live from the chain." />
+<meta property="og:image" content="https://your-username.github.io/solana-token-guard/og.png" data-site-path="/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Token Guard","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Solana token safety checker and non-custodial wallet cleaner."}</script>
+</head>
+<body>
+<!-- site-head -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{{root}}" aria-label="Token Guard home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#eeebe4" stroke-width="2.4" opacity=".9"/><g class="mark-ring"><path d="M16 3.5a12.5 12.5 0 0 1 12.5 12.5" fill="none" stroke="#8b7cff" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="16" cy="16" r="4.4" fill="#8b7cff"/></svg>
+      Token Guard
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-check" href="{{root}}#top">Check</a>
+      <a href="{{root}}#wallet">Clean wallet</a>
+      <a href="{{root}}browse/">Browse</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-head -->
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="enter" style="--d:0">Check a Solana token before you buy it.</h1>
+      <p class="lede enter" style="--d:1">Paste a mint address. We read it live from the chain and the markets, and show you every check we ran.</p>
+      <form class="probe enter" style="--d:2" id="probe" novalidate>
+        <label class="visually-hidden" for="mint">Token mint address</label>
+        <div class="probe-bar" id="probeBar">
+          <input id="mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a token mint address" />
+          <button class="btn" id="checkBtn" type="submit">Check token</button>
+        </div>
+        <p class="field-error" id="mintError" role="alert"></p>
+        <div class="probe-hint">
+          <span>Try</span>
+          <button class="chip" type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+          <button class="chip" type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+          <button class="chip" type="button" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+          <button class="chip" type="button" id="newestChip" hidden>A token listed today</button>
+        </div>
+      </form>
+    </div>
+    <div class="lens" id="lens" aria-live="polite"></div>
+  </section>
+
+  <section class="result" id="result" hidden aria-live="polite"></section>
+
+  <section class="section" id="wallet">
+    <div class="section-head">
+      <h2>Get SOL back from empty token accounts.</h2>
+      <p>Every token you've held left an account behind that locks about 0.002 SOL. Closing the empty ones sends that SOL straight back to your wallet. You see every instruction before you sign, and we keep 15% of what comes back.</p>
+    </div>
+    <div class="vault" id="vault">
+      <p class="muted" style="margin:0">Loading wallet tools…</p>
+    </div>
+  </section>
+
+  <section class="section" id="checks">
+    <div class="section-head">
+      <h2>What the score looks at</h2>
+      <p>Each check reads public data. Nothing is hidden behind the number, and a score is a starting point, not a verdict.</p>
+    </div>
+    <dl class="checks-grid">
+      <div><dt>Supply</dt><dd>Whether anyone can still mint new tokens and dilute what you hold.</dd></div>
+      <div><dt>Freeze</dt><dd>Whether someone can lock your balance so you can't sell.</dd></div>
+      <div><dt>Token-2022 extensions</dt><dd>Permanent delegates that can take tokens, transfer fees, transfer hooks, pausing and soulbound tokens.</dd></div>
+      <div><dt>Holders</dt><dd>How much of the supply sits in the ten largest wallets, and in the single largest.</dd></div>
+      <div><dt>Liquidity</dt><dd>How much money sits in the trading pools, which decides whether you can actually sell.</dd></div>
+      <div><dt>Age</dt><dd>How long the token has traded. Most rug pulls happen on day one.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="section-head"><h2>Questions</h2><p></p></div>
+    <details><summary>Is a high score a guarantee the token is safe?</summary><p>No. The score counts red flags we can see on-chain and in the markets. A team can still abandon a token with clean settings. Use the score to rule tokens out, not to rule them in, and cross-check with RugCheck or Solsniffer.</p></details>
+    <details><summary>Why does USDC show issuer controls?</summary><p>Regulated stablecoins keep mint and freeze powers on purpose. For a short list of known issuers we show those powers as information instead of counting them against the score.</p></details>
+    <details><summary>Can the wallet cleaner take my tokens?</summary><p>No. It only closes token accounts that are already empty, plus any you choose to burn. Your wallet shows every instruction before you approve, the rent goes back to your own address, and the fee is a separate, visible transfer.</p></details>
+    <details><summary>How much SOL will I get back?</summary><p>About 0.002 SOL per empty account, minus our 15% fee and the network fee. Wallets that have traded a lot of memecoins often have dozens of empty accounts.</p></details>
+    <details><summary>Do I need to sign up?</summary><p>No. The checker needs nothing at all. The wallet cleaner only needs a Solana wallet such as Phantom, Solflare or Backpack.</p></details>
+  </section>
+</main>
+
+<!-- site-foot -->
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Token Guard reads public on-chain and market data. It is not financial advice, and a score is a signal, not a guarantee. Cross-check with <a href="https://rugcheck.xyz" rel="nofollow noopener" target="_blank">RugCheck</a> or <a href="https://solsniffer.com" rel="nofollow noopener" target="_blank">Solsniffer</a> before trusting any single score.</p>
+    <nav aria-label="Footer"><a href="{{root}}browse/">Browse tokens</a><a href="{{root}}#faq">Questions</a></nav>
+  </div>
+</footer>
+<!-- /site-foot -->
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lens.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/wallet.js"></script>
+</body>
+</html>

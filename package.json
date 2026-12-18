@@ -1,0 +1,30 @@
+{
+  "name": "solana-token-guard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free Solana token safety checker and non-custodial wallet cleaner. Static site, rebuilt by GitHub Actions.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:offline": "node scripts/build.js --offline",
+    "serve": "node scripts/serve.js",
+    "test": "node --test test/unit/*.test.js",
+    "test:live": "node --test test/live/*.test.js",
+    "test:ui": "playwright test",
+    "test:devnet": "node test/devnet/cleanup.e2e.js",
+    "test:all": "npm test && npm run test:svm && npm run test:live && npm run test:ui",
+    "test:svm": "node --test test/svm/*.test.js",
+    "og": "node scripts/og-image.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@playwright/test": "^1.58.2",
+    "@solana/spl-token": "^0.4.13",
+    "@solana/web3.js": "^1.98.4",
+    "litesvm": "^1.6.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,63 @@
+name: Scan and deploy
+
+# Every 30 minutes: discover trending tokens, rescan within budget, rebuild
+# the site and deploy it to GitHub Pages. State lives in the deployed site
+# (data/scans.json), so this workflow never commits to the repo.
+
+on:
+  schedule:
+    - cron: "7,37 * * * *" # off the top of the hour, when GitHub's scheduler is busiest
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Discover, scan, build
+        run: node scripts/build.js
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          FEE_WALLET_ADDRESS: ${{ vars.FEE_WALLET_ADDRESS }}
+          FEE_BPS: ${{ vars.FEE_BPS }}
+          PUBLIC_RPC_URL: ${{ vars.PUBLIC_RPC_URL }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SCAN_BUDGET: ${{ vars.SCAN_BUDGET }}
+          MAX_TRACKED: ${{ vars.MAX_TRACKED }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

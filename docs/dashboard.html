@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Operator dashboard | Token Guard</title>
+<meta name="robots" content="noindex, nofollow" />
+<!-- csp -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 20px; overflow: hidden; margin: 32px 0; }
+  .grid div { background: var(--ink-2); padding: 22px; }
+  .grid dt { color: var(--muted); font-size: 14px; }
+  .grid dd { margin: 6px 0 0; font-size: 30px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .panel { border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 20px; }
+  .panel h3 { margin-bottom: 16px; }
+  .spark { width: 100%; height: 180px; }
+  .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--ink-3); margin: 10px 0 14px; }
+  .bar span { transition: flex-grow 1s var(--ease-out); flex-grow: 0; }
+  .health li { padding: 8px 0; border-top: 1px solid var(--line); list-style: none; display: flex; gap: 10px; }
+  .health { padding: 0; margin: 0; }
+  @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap" style="padding:56px 0">
+  <a class="brand" href="./">Token Guard</a>
+  <h1 style="font-size:40px;margin-top:28px">Operator dashboard</h1>
+  <p class="muted" id="updated">Loading…</p>
+  <dl class="grid">
+    <div><dt>Fee wallet balance</dt><dd id="balance">n/a</dd></div>
+    <div><dt>Earned so far</dt><dd id="earned">n/a</dd></div>
+    <div><dt>Wallet transactions</dt><dd id="txs">n/a</dd></div>
+    <div><dt>Tokens on the site</dt><dd id="tokens">n/a</dd></div>
+  </dl>
+  <section class="panel"><h3>Fee wallet balance over time</h3><svg class="spark" id="spark" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Balance history"></svg><p class="note" id="sparkNote"></p></section>
+  <section class="panel"><h3>Score spread</h3><div class="bar" id="bar"></div><p class="muted" id="spread"></p></section>
+  <section class="panel"><h3>Setup</h3><ul class="health" id="health"></ul></section>
+</main>
+<script src="config.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>
