@@ -23,7 +23,12 @@
         body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method, params }),
         signal: controller.signal,
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        // 403/404 and similar won't change on retry (e.g. a public RPC that blocks a method)
+        err.final = res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429;
+        throw err;
+      }
       const json = await res.json();
       if (json.error) throw new Error(json.error.message || "RPC error");
       return json.result;
@@ -41,6 +46,7 @@
           return await rpcOnce(url, method, params, timeoutMs);
         } catch (err) {
           lastErr = err;
+          if (err.final) break;
           if (attempt === 0) await new Promise((r) => setTimeout(r, 400));
         }
       }

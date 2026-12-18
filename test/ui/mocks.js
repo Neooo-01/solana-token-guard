@@ -36,6 +36,7 @@ async function mockNetwork(page, opts = {}) {
     if (opts.rpcDown) return route.fulfill({ status: 503, body: "down" });
     const body = JSON.parse(route.request().postData() || "{}");
     calls.push(body.method);
+    if ((opts.block || []).includes(body.method)) return route.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ jsonrpc: "2.0", id: body.id, error: { code: -32602, message: "Request blocked" } }) });
     const ok = (result) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ jsonrpc: "2.0", id: body.id, result }) });
     const [first] = body.params || [];
     switch (body.method) {

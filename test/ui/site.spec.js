@@ -71,6 +71,15 @@ test("a token account instead of a mint gets a clear explanation", async ({ page
   await expect(page.locator("#result")).toContainText("Paste the token's mint address");
 });
 
+test("a method the RPC blocks is asked once, not retried, and the check still scores", async ({ page }) => {
+  const calls = await M.mockNetwork(page, { block: ["getTokenLargestAccounts"] });
+  await page.goto(`/?mint=${M.RISKY}`);
+  await expect(page.locator("#result")).toContainText("Holder spread not checked", { timeout: 15000 });
+  await expect(page.locator("#result .score-big")).toBeVisible();
+  // tried once on the configured RPC, once on the fallback
+  expect(calls.filter((m) => m === "getTokenLargestAccounts")).toHaveLength(2);
+});
+
 test("an RPC outage says so instead of scoring", async ({ page }) => {
   await M.mockNetwork(page, { rpcDown: true });
   await page.goto(`/?mint=${M.RISKY}`);
