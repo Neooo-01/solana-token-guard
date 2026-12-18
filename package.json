@@ -15,7 +15,8 @@
     "test:devnet": "node test/devnet/cleanup.e2e.js",
     "test:all": "npm test && npm run test:svm && npm run test:live && npm run test:ui",
     "test:svm": "node --test test/svm/*.test.js",
-    "og": "node scripts/og-image.js"
+    "og": "node scripts/og-image.js",
+    "push": "bash scripts/push.sh"
   },
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

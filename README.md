@@ -4,7 +4,7 @@ A free Solana token checker, a page for every token it has scanned, and a wallet
 
 - Live: https://neooo-01.github.io/solana-token-guard
 - Code (canonical): https://github.com/The-Neo-Programmer/solana-token-guard
-- Actions and Pages run on the mirror https://github.com/Neooo-01/solana-token-guard. Actions are switched off on the canonical repo. `git push actions main` pushes to both. It has no server and no database, and it never holds anyone's keys.
+- Actions and Pages run on the mirror https://github.com/Neooo-01/solana-token-guard. Actions are switched off on the canonical repo. `npm run push` pushes to both (it switches gh accounts for each). It has no server and no database, and it never holds anyone's keys.
 
 - **Check**: paste a mint address. The browser reads the mint from the chain and the pools from DexScreener, then scores six things: supply, freeze, Token-2022 extensions, holders, liquidity and age. Every check is listed with its reason.
 - **Token pages**: `/token/<mint>/` for every token the scanner tracks, plus `/browse/`, a sitemap and JSON-LD. These are how people find the site from search.

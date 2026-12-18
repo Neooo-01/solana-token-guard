@@ -16,7 +16,7 @@ A free Solana token safety checker, automated trending-token discovery, and a no
 - Rebuilt: hand-written transaction builder in `docs/assets/js/core.js` (no CDN), scoring v2 with Token-2022 checks, Wallet Standard wallets, 15% fee on reclaimed rent, Pages artifact deploys (no scan commits), CSP on every page.
 - Tests: 35 unit, 26 Playwright (desktop + mobile, mock wallet signs a real transaction), 4 live, 2 LiteSVM (run in CI on Linux).
 - Docs: `README.md` (setup), `SCALING.md`, `REVENUE.md`.
-- Repos: canonical `The-Neo-Programmer/solana-token-guard` (Actions off); Actions + Pages on the mirror `Neooo-01/solana-token-guard`, live at https://neooo-01.github.io/solana-token-guard. `git push actions main` pushes to both.
+- Repos: canonical `The-Neo-Programmer/solana-token-guard` (Actions off); Actions + Pages on the mirror `Neooo-01/solana-token-guard`, live at https://neooo-01.github.io/solana-token-guard. `npm run push` pushes to both.
 
 ## Plans and research for this project
 
